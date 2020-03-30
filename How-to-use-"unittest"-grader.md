@@ -12,8 +12,8 @@ test_cases:
 And also patch your python modules at `/usr/lib/python3.x/unittest/main.py`:
 
 ``` diff
---- a/main.py    2018-12-07 18:00:00.000000000 +0000
-+++ b/main.py     2018-12-07 18:01:00.000000000 +0000
+--- a/main.py
++++ b/main.py
 @@ -230,7 +230,7 @@
              # it is assumed to be a TestRunner instance
              testRunner = self.testRunner
@@ -23,6 +23,29 @@ And also patch your python modules at `/usr/lib/python3.x/unittest/main.py`:
              sys.exit(not self.result.wasSuccessful())
 
  main = TestProgram
+```
+
+What's more, if you want to show the unittest results, such as:
+
+```
+.EEEEEE
+========================================================
+```
+
+Then modify `/usr/lib/python3.x/unittest/runner.py`:
+
+``` diff
+--- a/runner.py
++++ b/runner.py
+@@ -134,7 +134,7 @@ class TextTestRunner(object):
+         interface changes.
+         """
+         if stream is None:
+-            stream = sys.stderr
++            stream = sys.stdout
+         self.stream = _WritelnDecorator(stream)
+         self.descriptions = descriptions
+         self.verbosity = verbosity
 ```
 
 (It's at the very end of this file. Line numbers may vary in different version.)
